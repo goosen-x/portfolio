@@ -367,6 +367,13 @@
 			"goalsItems": {
 				"oss": "Вклад в Open Source",
 				"rust": "Продвинутый Linux"
+			},
+			"talks": "Доклады",
+			"talksItems": {
+				"pseudoSelectors": {
+					"title": "Сила псевдоселекторов в современном CSS",
+					"event": "Moscow CSS #29, Школа 21"
+				}
 			}
 		},
 		"cta": {

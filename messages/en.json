@@ -367,6 +367,13 @@
 			"goalsItems": {
 				"oss": "Open Source Contributions",
 				"rust": "Advanced Linux"
+			},
+			"talks": "Talks",
+			"talksItems": {
+				"pseudoSelectors": {
+					"title": "The power of pseudo-selectors in modern CSS",
+					"event": "Moscow CSS #29, School 21"
+				}
 			}
 		},
 		"cta": {

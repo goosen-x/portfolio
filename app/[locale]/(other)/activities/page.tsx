@@ -81,9 +81,7 @@ export default async function ActivitiesPage({ params }: Props) {
 							</Badge>
 						</div>
 						<div className='text-3xl font-bold mb-1'>2</div>
-						<p className='text-sm text-muted-foreground'>
-							{t('stats.talks')}
-						</p>
+						<p className='text-sm text-muted-foreground'>{t('stats.talks')}</p>
 					</Card>
 
 					<Card className='p-6 bg-gradient-to-br from-green-500/10 to-green-600/10 border-green-500/20'>
@@ -314,6 +312,36 @@ export default async function ActivitiesPage({ params }: Props) {
 						</div>
 					</Card>
 				</div>
+
+				{/* Talks */}
+				<Card className='p-6 mb-12'>
+					<div className='flex items-center gap-3 mb-4'>
+						<div className='p-2 rounded-lg bg-purple-500/10'>
+							<MessageSquare className='w-6 h-6 text-purple-600' />
+						</div>
+						<h3 className='text-xl font-bold'>{t('sections.talks')}</h3>
+					</div>
+					<a
+						href={`https://css.moscow${locale === 'en' ? '/en' : ''}/speakers/dmitry-borisenko/`}
+						target='_blank'
+						rel='noopener noreferrer'
+						className='group flex cursor-pointer flex-col gap-1 rounded-lg border p-4 transition-colors hover:border-primary/50 sm:flex-row sm:items-center sm:justify-between'
+					>
+						<div>
+							<p className='font-medium group-hover:text-primary transition-colors'>
+								{t('sections.talksItems.pseudoSelectors.title')}
+							</p>
+							<p className='text-sm text-muted-foreground'>
+								{t('sections.talksItems.pseudoSelectors.event')}
+							</p>
+						</div>
+						<div className='flex items-center gap-2 text-sm text-muted-foreground'>
+							<Calendar className='w-4 h-4' />
+							{t('november')} 2025
+							<ExternalLink className='w-4 h-4 ml-2' />
+						</div>
+					</a>
+				</Card>
 
 				{/* Call to Action */}
 				<Card className='p-8 text-center bg-gradient-to-r from-primary/10 to-primary/5 border-primary/20'>
