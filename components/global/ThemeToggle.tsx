@@ -2,16 +2,19 @@
 
 import { Moon, Sun } from 'lucide-react'
 import useThemeWithTransition from '@/lib/hooks/useThemeWithTransition'
-import { ComponentPropsWithoutRef, useState, useEffect } from 'react'
+import { ComponentPropsWithoutRef, useSyncExternalStore } from 'react'
 import { cn } from '@/lib/utils'
+
+const subscribeNoop = () => () => {}
 
 const ThemeToggle = ({ className }: ComponentPropsWithoutRef<'button'>) => {
 	const { theme, setTheme } = useThemeWithTransition()
-	const [mounted, setMounted] = useState(false)
-
-	useEffect(() => {
-		setMounted(true)
-	}, [])
+	// false на сервере и при гидратации, true после монтирования на клиенте
+	const mounted = useSyncExternalStore(
+		subscribeNoop,
+		() => true,
+		() => false
+	)
 
 	// Avoid hydration mismatch by not rendering until mounted
 	if (!mounted) {

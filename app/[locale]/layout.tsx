@@ -29,6 +29,8 @@ export const metadata: Metadata = {
 	}
 }
 
+if (!dev) console.log = () => undefined
+
 // todo http://localhost:3000/rufd (not found)
 
 export default async function RootLayout({
@@ -41,8 +43,6 @@ export default async function RootLayout({
 	const locale = (await params).locale
 	if (!routing.locales.includes(locale as any)) notFound()
 	const messages = await getMessages()
-
-	if (!dev) console.log = () => undefined
 
 	return (
 		<html

@@ -26,6 +26,13 @@ const BreadcrumbHeader = () => {
 	const t = useTranslations('Header')
 	const pathname = usePathname()
 	const [isMenuOpen, setIsMenuOpen] = useState(false)
+	const [prevPathname, setPrevPathname] = useState(pathname)
+
+	// Close mobile menu on route change (state adjusted during render)
+	if (pathname !== prevPathname) {
+		setPrevPathname(pathname)
+		setIsMenuOpen(false)
+	}
 
 	// Clean up any theme transition artifacts on route change
 	useEffect(() => {
@@ -41,8 +48,6 @@ const BreadcrumbHeader = () => {
 		document.documentElement.style.removeProperty('--theme-circle-y')
 		document.documentElement.style.removeProperty('--theme-circle-radius')
 		document.documentElement.removeAttribute('data-theme-transitioning')
-		// Close mobile menu on route change
-		setIsMenuOpen(false)
 	}, [pathname])
 
 	// Helper function to translate breadcrumb labels

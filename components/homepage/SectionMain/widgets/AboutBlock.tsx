@@ -1,6 +1,5 @@
 import { Block } from '@/components/ui/block'
 import { useTranslations } from 'next-intl'
-// import { useTranslation } from 'react-i18next'
 
 export const AboutBlock = () => {
 	const t = useTranslations('SectionMain')

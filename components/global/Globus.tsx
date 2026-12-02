@@ -1,9 +1,16 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 import createGlobe from 'cobe'
 
+let webglAvailable: boolean | undefined
+
 function isWebGLAvailable(): boolean {
+	if (webglAvailable === undefined) webglAvailable = detectWebGL()
+	return webglAvailable
+}
+
+function detectWebGL(): boolean {
 	try {
 		const canvas = document.createElement('canvas')
 		const gl =
@@ -14,14 +21,17 @@ function isWebGLAvailable(): boolean {
 	}
 }
 
+const subscribeNoop = () => () => {}
+
 export const Globus = ({ className }: { className?: string }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null)
-	const [webglSupported, setWebglSupported] = useState<boolean | null>(null)
+	// null на сервере и при гидратации, затем результат проверки WebGL
+	const webglSupported = useSyncExternalStore<boolean | null>(
+		subscribeNoop,
+		isWebGLAvailable,
+		() => null
+	)
 	const darkTheme = false
-
-	useEffect(() => {
-		setWebglSupported(isWebGLAvailable())
-	}, [])
 
 	useEffect(() => {
 		if (webglSupported !== true || !canvasRef.current) return

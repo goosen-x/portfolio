@@ -4,7 +4,7 @@ import { Block } from '@/components/ui/block'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from 'next/link'
-import React, { useState, useEffect } from 'react'
+import React, { useSyncExternalStore } from 'react'
 import { FiArrowRight } from 'react-icons/fi'
 
 import avatarImg from '@/public/images/avatar.png'
@@ -23,13 +23,16 @@ const getTimeOfDay = () => {
 	}
 }
 
+const subscribeNoop = () => () => {}
+
 export const HeaderBlock = () => {
 	const t = useTranslations('SectionMain')
-	const [timeOfDay, setTimeOfDay] = useState<string>('morning')
-
-	useEffect(() => {
-		setTimeOfDay(getTimeOfDay())
-	}, [])
+	// На сервере и при гидратации — 'morning', на клиенте — по местному времени
+	const timeOfDay = useSyncExternalStore(
+		subscribeNoop,
+		getTimeOfDay,
+		() => 'morning'
+	)
 
 	return (
 		<Block className='col-span-12 min-w-0 row-span-2 md:col-span-8 animate-fade-in-up'>
