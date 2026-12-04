@@ -84,7 +84,7 @@ jobs:
         NEXT_PUBLIC_YANDEX_METRIKA_ID: ${{ secrets.NEXT_PUBLIC_YANDEX_METRIKA_ID }}
         NEXT_PUBLIC_GOOGLE_ANALYTICS_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID }}
         TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        TELEGRAM_CHAT_ID: '204887498' # отчёты обратной связи — в личку владельцу, не в группу (04.12.2026); номер чата не секрет
         TELEGRAM_PROXY_URL: ${{ secrets.TELEGRAM_PROXY_URL }}
         TELEGRAM_LEADS_BOT_TOKEN: ${{ secrets.TELEGRAM_LEADS_BOT_TOKEN }}
         TELEGRAM_LEADS_CHAT_ID: ${{ secrets.TELEGRAM_LEADS_CHAT_ID }}
