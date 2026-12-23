@@ -1,8 +1,8 @@
 {
 	"Locale": "ru",
 	"MetaData": {
-		"title": "gooselabs Web Developer Portfolio",
-		"description": "Projects and experience in web development: building modern applications using Next.js, Strapi, PostgreSQL, and other technologies."
+		"title": "Дмитрий Борисенко, веб-разработчик: портфолио и опыт",
+		"description": "Проекты и опыт Дмитрия Борисенко: сайты и веб-приложения на Next.js, Strapi и PostgreSQL. Стек, места работы, выступления и контакты."
 	},
 	"Header": {
 		"nav": {

@@ -1,4 +1,5 @@
 import createNextIntlPlugin from 'next-intl/plugin'
+import { MOVED_CASES, projectHref } from './lib/projects/moved-cases.mjs'
 
 /** @type {import('next').NextConfig} */
 const withNextIntl = createNextIntlPlugin()
@@ -16,6 +17,11 @@ const nextConfig = {
 			'css-animations'
 		]
 		return [
+			...MOVED_CASES.map(slug => ({
+				source: `/ru/projects/${slug}`,
+				destination: projectHref(slug, 'ru'),
+				permanent: true
+			})),
 			...movedToPixeltool.map(slug => ({
 				source: `/:locale(en|ru)/blog/${slug}`,
 				destination: `https://pixeltool.pro/blog/${slug}`,

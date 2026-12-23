@@ -8,6 +8,7 @@ import { ProjectTechnologies } from '@/components/projects/ProjectTechnologies'
 import { ProjectGallery } from '@/components/projects/ProjectGallery'
 import { CaseStudyArticle } from '@/components/projects/CaseStudyArticle'
 import { caseStudies } from '@/lib/projects/case-studies'
+import { isMovedCase, projectHref } from '@/lib/projects/moved-cases.mjs'
 import { ProjectLogo } from '@/components/projects/ProjectLogo'
 import { ProjectsData } from '@/components/homepage/SectionProjects/constants'
 import { buildAlternates } from '@/lib/seo/alternates'
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const title = `${t(`projects.${slug}.name`)} | Dmitry Borisenko`
 	const description = caseStudies[slug]?.[locale === 'ru' ? 'ru' : 'en']?.subtitle ?? t(`projects.${slug}.company`)
 	return {
-		title, description, alternates: buildAlternates(`/projects/${slug}`, locale),
+		title, description, alternates: buildAlternates(`/projects/${slug}`, locale, isMovedCase(slug, 'ru') ? ['en'] : undefined),
 		openGraph: { title, description, url: `${SITE_URL}/${locale}/projects/${slug}`, images: [{ url: project.image, alt: t(`projects.${slug}.name`) }] }
 	}
 }
@@ -69,8 +70,8 @@ export default async function ProjectPage({ params }: Props) {
 						{project.github && <a href={project.github} target='_blank' rel='noopener noreferrer' className='inline-flex cursor-pointer items-center gap-1 text-primary hover:underline'><Github aria-hidden className='size-4 shrink-0' />GitHub<ArrowUpRight className='size-4' /></a>}
 					</div>
 					<ProjectNavigation
-						previous={{ href: `/${locale}/projects/${prevProject.name}`, title: t(`projects.${prevProject.name}.name`), logo: prevProject.logo }}
-						next={{ href: `/${locale}/projects/${nextProject.name}`, title: t(`projects.${nextProject.name}.name`), logo: nextProject.logo }}
+						previous={{ href: projectHref(prevProject.name, locale), title: t(`projects.${prevProject.name}.name`), logo: prevProject.logo }}
+						next={{ href: projectHref(nextProject.name, locale), title: t(`projects.${nextProject.name}.name`), logo: nextProject.logo }}
 						allHref={`/${locale}/projects`}
 						labels={{ previous: page('prev'), next: page('next'), all: page('all') }}
 					/>

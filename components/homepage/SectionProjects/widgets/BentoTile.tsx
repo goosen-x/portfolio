@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { ProjectLogo } from '@/components/projects/ProjectLogo'
+import { projectHref } from '@/lib/projects/moved-cases.mjs'
 import { ProjectDataType } from '../types'
 import { BentoTileConfig } from '../bento-layout'
 
@@ -21,7 +22,7 @@ const shot = 'object-cover object-top transition-all duration-[3000ms] ease-in-o
 const base = '@container group relative flex min-h-[16.25rem] min-w-0 cursor-pointer flex-col overflow-hidden rounded-lg border-zinc-700 bg-card transition-colors dark:border xl:min-h-0'
 
 export function BentoTile({ project, locale, name, description, moreLabel, config, kind = '' }: Props) {
-	const href = `/${locale}/projects/${project.name}`
+	const href = projectHref(project.name, locale)
 
 	if (config.mode === 'icon') {
 		const stack = (

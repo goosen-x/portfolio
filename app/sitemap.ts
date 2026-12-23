@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { SITE_URL as BASE_URL } from '@/lib/constants/site'
+import { isMovedCase } from '@/lib/projects/moved-cases.mjs'
 import { ProjectsData } from '@/components/homepage/SectionProjects/constants'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -32,6 +33,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Add project routes
 	ProjectsData.forEach(project => {
 		locales.forEach(locale => {
+			// Переехал на gooselabs.ru: в карте не должно быть адресов с редиректом.
+			if (isMovedCase(project.name, locale)) return
 			sitemapEntries.push({
 				url: `${BASE_URL}/${locale}/projects/${project.name}`,
 				changeFrequency: 'monthly',
