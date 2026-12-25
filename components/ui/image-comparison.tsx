@@ -1,5 +1,6 @@
 'use client';
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
 import { useState, createContext, useContext } from 'react';
 import {
   motion,
@@ -88,16 +89,20 @@ function ImageComparison({
   );
 }
 
+const MotionImage = motion.create(Image);
+
 const ImageComparisonImage = ({
   className,
   alt,
   src,
   position,
+  sizes,
 }: {
   className?: string;
   alt: string;
   src: string;
   position: 'left' | 'right';
+  sizes: string;
 }) => {
   const { motionSliderPosition } = useContext(ImageComparisonContext)!;
   const leftClipPath = useTransform(
@@ -110,10 +115,12 @@ const ImageComparisonImage = ({
   );
 
   return (
-    <motion.img
+    <MotionImage
       src={src}
       alt={alt}
-      className={cn('absolute inset-0 h-full w-full object-cover', className)}
+      fill
+      sizes={sizes}
+      className={cn('object-cover', className)}
       style={{
         clipPath: position === 'left' ? leftClipPath : rightClipPath,
       }}

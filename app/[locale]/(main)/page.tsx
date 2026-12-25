@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Container } from '@/components/layout/Container/container'
 import { ScrollSpy } from '@/components/global/ScrollSpy'
 import {
@@ -35,7 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Home(props: Props) {
 	const params = await props.params
-	
+	setRequestLocale(params.locale)
+
 	return (
 		<>
 			<PersonSchema />

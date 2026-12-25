@@ -13,7 +13,7 @@ import { ProjectLogo } from '@/components/projects/ProjectLogo'
 import { ProjectsData } from '@/components/homepage/SectionProjects/constants'
 import { buildAlternates } from '@/lib/seo/alternates'
 import { SITE_URL } from '@/lib/constants/site'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const description = caseStudies[slug]?.[locale === 'ru' ? 'ru' : 'en']?.subtitle ?? t(`projects.${slug}.company`)
 	return {
 		title, description, alternates: buildAlternates(`/projects/${slug}`, locale, isMovedCase(slug, 'ru') ? ['en'] : undefined),
-		openGraph: { title, description, url: `${SITE_URL}/${locale}/projects/${slug}`, images: [{ url: project.image, alt: t(`projects.${slug}.name`) }] }
+		openGraph: { title, description, url: `${SITE_URL}/${locale}/projects/${slug}`, images: [{ url: `/og/${slug}.jpg`, width: 1200, height: 630, alt: t(`projects.${slug}.name`) }] }
 	}
 }
 
@@ -38,6 +38,7 @@ export default async function ProjectPage({ params }: Props) {
 	const { locale, slug } = await params
 	const project = ProjectsData.find(item => item.name === slug)
 	if (!project) notFound()
+	setRequestLocale(locale)
 	const [t, page] = await Promise.all([
 		getTranslations({ locale, namespace: 'SectionProjects' }),
 		getTranslations({ locale, namespace: 'ProjectPages' })

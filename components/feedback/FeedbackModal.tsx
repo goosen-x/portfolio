@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { Input } from "@/components/ui/input"
+import { Toaster } from "@/components/ui/sonner"
 
 interface FeedbackModalProps {
   variant?: 'default' | 'sidebar'
@@ -143,6 +144,8 @@ export function FeedbackModal({ variant = 'sidebar' }: FeedbackModalProps) {
   if (variant === 'sidebar') {
     return (
       <Dialog open={open} onOpenChange={setOpen}>
+        {/* Всплывающие сообщения нужны только этому окну, поэтому не в общей разметке сайта */}
+        <Toaster />
         <DialogTrigger asChild>
           <Button variant="outline" size="sm" className="w-full justify-start">
             <MessageSquare className="w-4 h-4 mr-2" />

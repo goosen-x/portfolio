@@ -20,8 +20,8 @@ function CaseContentBlock({ block, beforeLabel, afterLabel }: { block: CaseBlock
 	return <figure className='my-10'>
 		<div className='relative w-full' style={{ aspectRatio: `${width} / ${height}` }}>
 			<ImageComparison className='h-full w-full rounded-2xl border' enableHover springOptions={{ bounce: 0.3 }}>
-				<ImageComparisonImage src={block.after} alt={block.afterAlt} position='left' />
-				<ImageComparisonImage src={block.before} alt={block.beforeAlt} position='right' />
+				<ImageComparisonImage src={block.after} alt={block.afterAlt} position='left' sizes='(max-width: 960px) 100vw, 896px' />
+				<ImageComparisonImage src={block.before} alt={block.beforeAlt} position='right' sizes='(max-width: 960px) 100vw, 896px' />
 				<ImageComparisonSlider className='w-0.5 bg-white/30 backdrop-blur-sm' />
 			</ImageComparison>
 			<span className='pointer-events-none absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1 text-xs font-semibold shadow-sm'>{beforeLabel}</span>

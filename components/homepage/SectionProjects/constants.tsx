@@ -29,8 +29,8 @@ export const ProjectsData: ProjectDataType[] = [
 		brand: '#e53e3e',
 		logo: '/images/logos/mba.png',
 		title: 'Moscow Business Academy',
-		image: '/images/mba-preview.png',
-		screenshots: ['/images/mba-main-new.png', '/images/mba-program-new.png', '/images/mba-screen-1.png', '/images/mba-screen-2.png', '/images/mba-journal.png'],
+		image: '/images/mba-preview.webp',
+		screenshots: ['/images/mba-main-new.webp', '/images/mba-program-new.webp', '/images/mba-screen-1.png', '/images/mba-screen-2.png', '/images/mba-journal.png'],
 		link: 'https://moscow.mba/',
 		techs: [
 			{
@@ -80,7 +80,7 @@ export const ProjectsData: ProjectDataType[] = [
 		brand: '#1e2f8f',
 		logo: '/images/logos/komponenta-icon.svg',
 		title: 'Componenta',
-		image: '/images/komponenta-preview.png',
+		image: '/images/komponenta-preview.webp',
 		screenshots: ['/images/komponenta.png', '/images/komponenta-section-1.png', '/images/komponenta-section-2.png'],
 		link: 'https://ub-komponenta.ru/',
 		techs: [
@@ -123,7 +123,7 @@ export const ProjectsData: ProjectDataType[] = [
 		brand: '#fe3e0e',
 		logo: '/images/logos/digitalDyatel-icon.svg',
 		title: 'Digital Dyatel',
-		image: '/images/dyatel-preview.png',
+		image: '/images/dyatel-preview.webp',
 		screenshots: ['/images/digital-dyatel.png', '/images/digitalDyatel-screen-1.png', '/images/digitalDyatel-team-gallery-blur.png', '/images/digitalDyatel-reviews-gallery-blur.png'],
 		link: 'https://digitaldyatel.ru',
 		// github: '/',
@@ -151,7 +151,7 @@ export const ProjectsData: ProjectDataType[] = [
 		brand: '#0f9a6e',
 		logo: '/images/logos/healthshop-icon.png',
 		title: 'HealthShop',
-		image: '/images/nsp-preview.png',
+		image: '/images/nsp-preview.webp',
 		screenshots: ['/images/healthshop-home-16x10.png', '/images/healthshop-filters-16x10.png', '/images/healthshop-cart-16x10.png'],
 		link: '',
 		techs: [
@@ -178,7 +178,7 @@ export const ProjectsData: ProjectDataType[] = [
 		brand: '#f9c623',
 		logo: '/images/logos/autozorro.png',
 		title: 'AutoZorro',
-		image: '/images/autozorro-promo-full.png',
+		image: '/images/autozorro-promo-full.webp',
 		screenshots: ['/images/autozorro-screen-1.png', '/images/autozorro-terms.png', '/images/autozorro-preview.png', '/images/autozorro-dashboard-redacted.png', '/images/autozorro-news.png', '/images/autozorro-payout-redacted.png'],
 		link: 'https://autozorro.club',
 		techs: [
@@ -217,7 +217,7 @@ export const ProjectsData: ProjectDataType[] = [
 		brand: '#f28c1b',
 		logo: '/images/logos/rentmetal-icon.png',
 		title: 'RentMetal',
-		image: '/images/rentmetal-preview-clean.png',
+		image: '/images/rentmetal-preview.webp',
 		screenshots: ['/images/rentmetal-home-clean.png', '/images/rentmetal-screen-1-clean.png', '/images/rentmetal-screen-2-clean.png', '/images/rentmetal-screen-3-clean.png', '/images/rentmetal-delivery-calculator.png'],
 		link: 'https://rt-metal.ru',
 		techs: [
@@ -287,7 +287,7 @@ export const ProjectsData: ProjectDataType[] = [
 		brand: '#3b82f6',
 		logo: '/images/logos/pixeltool.svg',
 		title: 'PixelTool',
-		image: '/images/pixeltool-tall.png',
+		image: '/images/pixeltool-tall.webp',
 		screenshots: ['/images/pixeltool-home.png', '/images/pixeltool-screen-1.png', '/images/pixeltool-qr.png', '/images/pixeltool-password.png', '/images/pixeltool-compress.png', '/images/pixeltool-screen-2.png'],
 		link: 'https://pixeltool.pro',
 		github: 'https://github.com/goosen-x/pixeltool',

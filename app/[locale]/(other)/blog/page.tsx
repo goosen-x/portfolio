@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import { getPixeltoolPosts } from '@/lib/blog/pixeltool-feed'
 import { ExternalPostPreview } from '@/components/blog/external-post-preview'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { buildAlternates } from '@/lib/seo/alternates'
 
 type Props = {
@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Blog(props: Props) {
 	const params = await props.params
+	setRequestLocale(params.locale)
 	const t = await getTranslations('blog')
 
 	const posts = await getPixeltoolPosts(20)

@@ -1,159 +1,101 @@
 name: Deploy to Production
 
+# PR: проверки и пробная сборка образа, без выкладки.
+# Push в main: то же самое, затем образ уходит в ghcr.io, а с него на portfolio.gooselabs.ru.
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  packages: write
+
+# Выкладки идут по очереди и не прерываются, проверки старых коммитов PR отменяются
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
+  IMAGE: ghcr.io/goosen-x/portfolio
+  TAG: ${{ github.sha }}
+  NEXT_TELEMETRY_DISABLED: 1
 
 jobs:
-  lint:
+  check:
+    name: Типы и линтер
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-
+    timeout-minutes: 10
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx next typegen && npx tsc --noEmit
+      - run: npm run lint
 
-    - name: Set up Node.js
-      uses: actions/setup-node@v7
-      with:
-        node-version: 22
-        cache: npm
-
-    - name: Install dependencies
-      run: npm ci
-
-    - name: Lint
-      run: npm run lint
-
-  build-and-push:
-    needs: lint
+  build:
+    name: Сборка образа
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-
+    timeout-minutes: 10
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v7
-
-    - name: Log in to the Container registry
-      uses: docker/login-action@v4
-      with:
-        registry: ${{ env.REGISTRY }}
-        username: ${{ github.actor }}
-        password: ${{ secrets.GHCR_TOKEN }}
-
-    - name: Extract metadata
-      id: meta
-      uses: docker/metadata-action@v6
-      with:
-        images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
-        tags: |
-          type=ref,event=branch
-          type=sha,prefix={{branch}}-
-          type=raw,value=latest,enable={{is_default_branch}}
-
-    - name: Build and push Docker image
-      uses: docker/build-push-action@v7
-      with:
-        context: .
-        push: true
-        tags: ${{ steps.meta.outputs.tags }}
-        labels: ${{ steps.meta.outputs.labels }}
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      # Типы проверяет соседнее задание, выкладка его ждёт
+      - run: npm run build
+        env:
+          SKIP_TYPE_CHECK: 1
+      # Неизменившиеся слои (картинки) берутся из прошлого образа: их не отправляют, и сервер их не скачивает
+      - run: docker build --cache-from type=registry,ref=$IMAGE:latest --cache-to type=inline -t $IMAGE:$TAG .
+      - name: Образ запускается и отвечает
+        run: |
+          docker run -d --name app -p 3004:3004 $IMAGE:$TAG
+          for i in $(seq 40); do curl -sf -o /dev/null http://127.0.0.1:3004/en/contact && break; sleep 0.25; done
+          for path in /ru /en /ru/projects /en/projects/mba /ru/activities /ru/blog /sitemap.xml "/_next/image?url=%2Fimages%2Fmba-preview-top.webp&w=640&q=75"; do
+            curl -sf -o /dev/null -w "%{http_code} %{time_total} с, %{size_download} байт: $path\n" "http://127.0.0.1:3004$path" || { docker logs app; exit 1; }
+          done
+      - name: Образ в ghcr.io
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GHCR_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push -q $IMAGE:$TAG
+          docker tag $IMAGE:$TAG $IMAGE:latest
+          docker push -q $IMAGE:latest
 
   deploy:
-    needs: build-and-push
+    name: Выкладка
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [check, build]
     runs-on: ubuntu-latest
-
+    timeout-minutes: 10
     steps:
-    - name: Deploy to server
-      uses: appleboy/ssh-action@v1.0.0
-      env:
-        REGISTRY: ${{ env.REGISTRY }}
-        IMAGE_NAME: ${{ env.IMAGE_NAME }}
-        NEXT_PUBLIC_YANDEX_METRIKA_ID: ${{ secrets.NEXT_PUBLIC_YANDEX_METRIKA_ID }}
-        NEXT_PUBLIC_GOOGLE_ANALYTICS_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID }}
-        TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        TELEGRAM_CHAT_ID: '204887498' # отчёты обратной связи — в личку владельцу, не в группу (04.12.2026); номер чата не секрет
-        TELEGRAM_PROXY_URL: ${{ secrets.TELEGRAM_PROXY_URL }}
-        TELEGRAM_LEADS_BOT_TOKEN: ${{ secrets.TELEGRAM_LEADS_BOT_TOKEN }}
-        TELEGRAM_LEADS_CHAT_ID: ${{ secrets.TELEGRAM_LEADS_CHAT_ID }}
-        DATABASE_URL: ${{ secrets.DATABASE_URL }}
-      with:
-        host: ${{ secrets.SERVER_HOST }}
-        username: ${{ secrets.SERVER_USER }}
-        key: ${{ secrets.SERVER_SSH_KEY }}
-        port: 22
-        envs: REGISTRY,IMAGE_NAME,NEXT_PUBLIC_YANDEX_METRIKA_ID,NEXT_PUBLIC_GOOGLE_ANALYTICS_ID,TELEGRAM_BOT_TOKEN,TELEGRAM_CHAT_ID,TELEGRAM_PROXY_URL,TELEGRAM_LEADS_BOT_TOKEN,TELEGRAM_LEADS_CHAT_ID,DATABASE_URL
-        script: |
-          # Create app directory if it doesn't exist
-          mkdir -p ~/portfolio
-          cd ~/portfolio
-
-          # База заявок общая с pixeltool (таблица site_leads). Строка подключения
-          # из секрета DATABASE_URL, а если его нет, из .env.production pixeltool
-          # на этом же сервере.
-          LEADS_DB_URL="${DATABASE_URL}"
-          if [ -z "$LEADS_DB_URL" ]; then
-            LEADS_DB_URL=$(grep -s '^DATABASE_URL=' ~/pixeltool/.env.production | cut -d= -f2-)
-          fi
-          if [ -z "$LEADS_DB_URL" ]; then
-            echo "WARNING: DATABASE_URL не найден, заявки не будут сохраняться в базу"
-          else
-            echo "DATABASE_URL для заявок найден"
-          fi
-          docker network create pixeltool-net 2>/dev/null || true
-
-          # Always regenerate .env.production so new/changed secrets actually reach the server
-          echo "Writing .env.production file..."
-          cat > .env.production << ENVEOF
-          # Production environment variables
-          NEXT_PUBLIC_YANDEX_METRIKA_ID=${NEXT_PUBLIC_YANDEX_METRIKA_ID}
-          NEXT_PUBLIC_GOOGLE_ANALYTICS_ID=${NEXT_PUBLIC_GOOGLE_ANALYTICS_ID}
-          TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
-          TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
-          TELEGRAM_PROXY_URL=${TELEGRAM_PROXY_URL}
-          TELEGRAM_LEADS_BOT_TOKEN=${TELEGRAM_LEADS_BOT_TOKEN}
-          TELEGRAM_LEADS_CHAT_ID=${TELEGRAM_LEADS_CHAT_ID}
-          DATABASE_URL=${LEADS_DB_URL}
-          NODE_ENV=production
-          PORT=3004
-          HOSTNAME=0.0.0.0
-          ENVEOF
-          echo "Wrote .env.production file"
-
-          # Pull latest image
-          docker pull ${REGISTRY}/${IMAGE_NAME}:latest
-
-          # Stop existing container
-          docker stop portfolio || true
-          docker rm portfolio || true
-
-          # Start new container
-          docker run -d \
-            --name portfolio \
-            --restart unless-stopped \
-            --network pixeltool-net \
-            --env-file ~/portfolio/.env.production \
-            -p 3004:3004 \
-            ${REGISTRY}/${IMAGE_NAME}:latest
-
-          # Check if container is running
-          if docker ps | grep -q portfolio; then
-            echo "Deployment successful! Container is running."
-            docker logs portfolio --tail 50
-          else
-            echo "Deployment failed! Container is not running."
-            docker logs portfolio
-            exit 1
-          fi
+      - uses: actions/checkout@v7
+      - uses: appleboy/ssh-action@v1.2.5
+        env:
+          NEXT_PUBLIC_YANDEX_METRIKA_ID: ${{ secrets.NEXT_PUBLIC_YANDEX_METRIKA_ID }}
+          NEXT_PUBLIC_GOOGLE_ANALYTICS_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: '204887498' # отчёты обратной связи — в личку владельцу, не в группу (04.12.2026); номер чата не секрет
+          TELEGRAM_PROXY_URL: ${{ secrets.TELEGRAM_PROXY_URL }}
+          TELEGRAM_LEADS_BOT_TOKEN: ${{ secrets.TELEGRAM_LEADS_BOT_TOKEN }}
+          TELEGRAM_LEADS_CHAT_ID: ${{ secrets.TELEGRAM_LEADS_CHAT_ID }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          envs: IMAGE,TAG,NEXT_PUBLIC_YANDEX_METRIKA_ID,NEXT_PUBLIC_GOOGLE_ANALYTICS_ID,TELEGRAM_BOT_TOKEN,TELEGRAM_CHAT_ID,TELEGRAM_PROXY_URL,TELEGRAM_LEADS_BOT_TOKEN,TELEGRAM_LEADS_CHAT_ID,DATABASE_URL
+          script_path: scripts/deploy-container.sh
+      - name: Проверка сайта снаружи
+        run: |
+          for path in /ru /en /en/projects/mba /ru/contact /sitemap.xml; do
+            curl -fsS --retry 5 --retry-all-errors --retry-delay 2 -o /dev/null -w "%{http_code} %{time_total} с: $path\n" "https://portfolio.gooselabs.ru$path"
+          done

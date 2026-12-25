@@ -6,6 +6,8 @@ const withNextIntl = createNextIntlPlugin()
 
 const nextConfig = {
 	output: 'standalone',
+	// В GitHub Actions типы проверяет соседнее задание
+	typescript: { ignoreBuildErrors: process.env.SKIP_TYPE_CHECK === '1' },
 	async redirects() {
 		// Старые статьи блога переехали на pixeltool.pro: ведём на тот же адрес,
 		// чтобы вес и ссылки ушли на статью, а не на общий список.

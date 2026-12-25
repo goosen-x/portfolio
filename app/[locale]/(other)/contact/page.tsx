@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { ContactCta } from '@/components/contact/ContactCta'
 import ContactInfo from '@/components/contact/ContactInfo'
 import { buildAlternates } from '@/lib/seo/alternates'
@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ContactPage(props: Props) {
 	const params = await props.params
+	setRequestLocale(params.locale)
 	const t = await getTranslations('contact')
 	
 	return (

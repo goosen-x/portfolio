@@ -1,5 +1,6 @@
 import BreadcrumbHeader from '@/components/global/BreadcrumbHeader'
 import { Footer } from '@/components/layout'
+import { setRequestLocale } from 'next-intl/server'
 import { ReactNode } from 'react'
 
 type Props = {
@@ -8,7 +9,7 @@ type Props = {
 }
 
 export default async function OtherLayout({ children, params }: Props) {
-	const locale = (await params).locale
+	setRequestLocale((await params).locale)
 
 	return (
 		<main className='min-h-screen w-full'>

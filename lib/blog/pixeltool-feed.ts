@@ -36,15 +36,29 @@ function parseItems(xml: string): PixeltoolPost[] {
 // PixelTool is where all new blog writing happens now — this project's own
 // /blog is a frozen snapshot. Rather than keep it up, the homepage and blog
 // listing pull PixelTool's live RSS feed and link out to the originals.
+//
+// Pages are built ahead of time and refreshed every 30 minutes. If the feed fails
+// during a refresh we throw, so Next.js keeps serving the last good page. During
+// the build there is no such page yet, so we retry and then go without posts.
 export async function getPixeltoolPosts(limit = 6): Promise<PixeltoolPost[]> {
-	try {
-		const response = await fetch(FEED_URL, { next: { revalidate: 1800 } })
-		if (!response.ok) return []
+	const building = process.env.NEXT_PHASE === 'phase-production-build'
 
-		const xml = await response.text()
-		return parseItems(xml).slice(0, limit)
-	} catch (error) {
-		console.warn('Failed to fetch PixelTool RSS feed:', error)
-		return []
+	for (let attempt = 1; ; attempt++) {
+		try {
+			const response = await fetch(FEED_URL, {
+				next: { revalidate: 1800 },
+				signal: AbortSignal.timeout(10_000)
+			})
+			if (!response.ok) throw new Error(`HTTP ${response.status}`)
+
+			const posts = parseItems(await response.text())
+			if (posts.length === 0) throw new Error('no posts in the feed')
+			return posts.slice(0, limit)
+		} catch (error) {
+			console.warn('Failed to fetch PixelTool RSS feed:', error)
+			if (!building) throw error
+			if (attempt === 3) return []
+			await new Promise(resolve => setTimeout(resolve, 2000))
+		}
 	}
 }

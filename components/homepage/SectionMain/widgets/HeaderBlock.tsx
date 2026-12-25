@@ -7,7 +7,7 @@ import Link from 'next/link'
 import React, { useSyncExternalStore } from 'react'
 import { FiArrowRight } from 'react-icons/fi'
 
-import avatarImg from '@/public/images/avatar.png'
+import avatarImg from '@/public/images/avatar.webp'
 
 const getTimeOfDay = () => {
 	const hour = new Date().getHours()
@@ -39,8 +39,10 @@ export const HeaderBlock = () => {
 			<Image
 				className='group-hover/block:z-0 mb-4 size-20 rounded-full object-cover group-hover/block:w-32 group-hover/block:h-32 transition-all duration-500'
 				src={avatarImg.src}
-				width={500}
-				height={500}
+				width={128}
+				height={128}
+				loading='eager'
+				fetchPriority='high'
 				alt='Дмитрий Борисенко'
 			/>
 			<h1 className='mb-12 text-foreground font-medium leading-tight'>

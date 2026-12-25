@@ -2,7 +2,6 @@
 
 import { ComponentProps, useRef, useState } from 'react'
 import { FiDownload } from 'react-icons/fi'
-import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 
 const CYCLES_PER_LETTER = 2
@@ -53,7 +52,7 @@ export const DownloadCV = ({ className }: ComponentProps<'div'>) => {
 	}
 
 	return (
-		<motion.div
+		<div
 			className={className}
 			style={{ display: 'inline-block' }}
 		>
@@ -65,6 +64,6 @@ export const DownloadCV = ({ className }: ComponentProps<'div'>) => {
 					<span className='text-nowrap tracking-wide'>{TARGET_TEXT}</span>
 				</div>
 			</div>
-		</motion.div>
+		</div>
 	)
 }
