@@ -4,7 +4,7 @@ import { BentoTile } from './BentoTile'
 import { bentoGridClass, bentoTiles } from '../bento-layout'
 import { ProjectsData } from '../constants'
 
-export async function ProjectsBento({ locale, className }: { locale: string; className?: string }) {
+export async function ProjectsBento({ locale, className, firstOnScreen = false }: { locale: string; className?: string; firstOnScreen?: boolean }) {
 	const t = await getTranslations({ locale, namespace: 'SectionProjects' })
 
 	return (
@@ -17,7 +17,8 @@ export async function ProjectsBento({ locale, className }: { locale: string; cla
 					description: t(`projects.${project.name}.company`),
 					kind: t(`projects.${project.name}.kind`),
 					moreLabel: t('moreButton'),
-					config: bentoTiles[index]
+					config: bentoTiles[index],
+					onScreen: firstOnScreen && index === 0
 				}
 				return <BentoTile key={project.name} {...props} />
 			})}

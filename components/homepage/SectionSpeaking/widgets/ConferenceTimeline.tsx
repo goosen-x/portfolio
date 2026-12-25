@@ -173,9 +173,8 @@ export const ConferenceTimeline = ({ conferences }: Props) => {
 														alt={`${activeConference.event} - Photo ${index + 1}`}
 														width={0}
 														height={320}
-														sizes="100vw"
+														sizes="(max-width: 639px) 336px, (max-width: 767px) 384px, 480px"
 														className="h-56 sm:h-64 md:h-80 w-auto"
-														priority={index === 0}
 													/>
 												</div>
 											</CarouselItem>

@@ -29,13 +29,13 @@ export const SectionExperience = ({
 		},
 		{
 			name: 'dobrostock',
-			images: ['/images/dobrostok.png', '/images/dobrostok-2.png']
+			images: ['/images/dobrostok.webp', '/images/dobrostok-2.webp']
 		},
 		{
 			name: 'inspro',
-			images: ['/images/inspro-main.png', '/images/inspro-projects.png']
+			images: ['/images/inspro-main.webp', '/images/inspro-projects.webp']
 		},
-		{ name: 'mbloq', images: ['/images/mbloq.png'] }
+		{ name: 'mbloq', images: ['/images/mbloq.webp'] }
 	]
 
 	const timelineData = companies.map(company => {

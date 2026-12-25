@@ -17,6 +17,9 @@ type Props = {
 	itemData: ExperienceData
 }
 
+// Снимок занимает ширину колонки: на телефоне почти весь экран, от 1024px половину ленты
+const sizes = '(max-width: 1023px) 85vw, 420px'
+
 export const ExperienceItem = ({ itemData }: Props) => {
 	const { company, job, city, companyUrl, description, images } = itemData
 	const isMBA = company.toLowerCase().includes('mba')
@@ -60,14 +63,16 @@ export const ExperienceItem = ({ itemData }: Props) => {
 							}}
 						>
 							<ImageComparisonImage
-								src='/images/mba-main-new.png'
+								src='/images/mba-main-new.webp'
 								alt='MBA Main Page - New Version'
 								position='left'
+								sizes={sizes}
 							/>
 							<ImageComparisonImage
-								src='/images/mba-main-old.png'
+								src='/images/mba-main-old.webp'
 								alt='MBA Main Page - Old Version'
 								position='right'
+								sizes={sizes}
 							/>
 							<ImageComparisonSlider className='w-0.5 bg-white/30 backdrop-blur-sm' />
 						</ImageComparison>
@@ -83,14 +88,16 @@ export const ExperienceItem = ({ itemData }: Props) => {
 							}}
 						>
 							<ImageComparisonImage
-								src='/images/mba-program-new.png'
+								src='/images/mba-program-new.webp'
 								alt='MBA Program Page - New Version'
 								position='left'
+								sizes={sizes}
 							/>
 							<ImageComparisonImage
-								src='/images/mba-program-old.png'
+								src='/images/mba-program-old.webp'
 								alt='MBA Program Page - Old Version'
 								position='right'
+								sizes={sizes}
 							/>
 							<ImageComparisonSlider className='w-0.5 bg-white/30 backdrop-blur-sm' />
 						</ImageComparison>
@@ -104,7 +111,7 @@ export const ExperienceItem = ({ itemData }: Props) => {
 								className='object-cover object-top transition-all duration-[3000ms] ease-in-out hover:object-bottom'
 								src={src}
 								fill
-								sizes='(max-width: 768px) 100vw, 50vw'
+								sizes={sizes}
 								alt='Inspro screenshot'
 							/>
 						</div>
@@ -119,6 +126,7 @@ export const ExperienceItem = ({ itemData }: Props) => {
 							alt='company screenshot'
 							width={500}
 							height={500}
+							sizes={sizes}
 						/>
 					</div>
 				))

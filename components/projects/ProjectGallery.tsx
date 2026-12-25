@@ -13,7 +13,7 @@ export function ProjectGallery({ images, title, screenshotLabel }: Props) {
 					<CarouselItem key={src}>
 						<div className='overflow-hidden rounded-2xl border bg-card'>
 							<div className='relative aspect-[16/10] w-full bg-muted/40'>
-								<Image src={src} fill sizes='(max-width: 768px) 100vw, 80vw' alt={`${title} ${screenshotLabel} ${index + 1}`} className='object-cover object-top' />
+								<Image src={src} fill sizes='(max-width: 768px) 100vw, 80vw' alt={`${title} ${screenshotLabel} ${index + 1}`} className='object-cover object-top' loading={index ? 'lazy' : 'eager'} fetchPriority={index ? 'auto' : 'high'} />
 							</div>
 						</div>
 					</CarouselItem>

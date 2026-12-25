@@ -106,13 +106,19 @@ export function ContributionGraphCard() {
 							<Github className='w-6 h-6 text-green-600 dark:text-green-500' />
 						</div>
 						<div className='min-w-0 flex-1'>
-							<Skeleton className='h-7 w-full max-w-48 mb-2' />
-							<Skeleton className='h-4 w-32' />
+							<Skeleton className='mb-1 h-6 w-44' />
+							<Skeleton className='h-5 w-32' />
 						</div>
 					</div>
-					<Skeleton className='h-10 w-32' />
+					<Skeleton className='h-5 w-32' />
 				</div>
-				<Skeleton className='h-40 w-full' />
+				{/* Те же высоты, что у загруженного блока, чтобы страница под ним не прыгала */}
+				<Skeleton className='h-[12.25rem] w-full' />
+				<div className='grid grid-cols-2 md:grid-cols-4 gap-4 pt-6 mt-6 border-t'>
+					{[0, 1, 2, 3].map(i => (
+						<Skeleton key={i} className='mx-auto h-[3.25rem] w-24' />
+					))}
+				</div>
 			</Card>
 		)
 	}

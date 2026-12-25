@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { buildAlternates } from '@/lib/seo/alternates'
 import {
 	Code2,
@@ -42,6 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ActivitiesPage({ params }: Props) {
 	const locale = (await params).locale
+	setRequestLocale(locale)
 	const t = await getTranslations('activities')
 
 	return (
