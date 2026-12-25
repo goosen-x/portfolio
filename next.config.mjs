@@ -6,6 +6,9 @@ const withNextIntl = createNextIntlPlugin()
 
 const nextConfig = {
 	output: 'standalone',
+	// Картинки едут в образ отдельным слоем (Dockerfile). Без этого страница проекта, которая читает их размеры
+	// при сборке, клала бы вторую копию всей папки рядом с сервером, и её скачивали бы на каждой выкладке
+	outputFileTracingExcludes: { '/**': ['./public/**/*'] },
 	// В GitHub Actions типы проверяет соседнее задание
 	typescript: { ignoreBuildErrors: process.env.SKIP_TYPE_CHECK === '1' },
 	async redirects() {
