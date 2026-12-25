@@ -23,16 +23,18 @@ type Props = {
 const shot = 'object-cover object-top transition-all duration-[3000ms] ease-in-out group-hover:object-bottom'
 const base = '@container group relative flex min-h-[16.25rem] min-w-0 cursor-pointer flex-col overflow-hidden rounded-lg border-zinc-700 bg-card transition-colors dark:border xl:min-h-0'
 
-/** Ширина плитки: на телефоне весь экран, на планшете одна или обе колонки, от 1280px часть сетки из bento-layout */
+/** Ширина плитки: на телефоне весь экран, на планшете одна или обе колонки, от 1280px часть сетки из bento-layout.
+ *  Большой плитке просим файл с запасом: в снимке мелкий текст, впритык он на обычном мониторе мягкий */
 const tileSizes = (span: string) =>
-	`(max-width: 767px) 94vw, (max-width: 1279px) ${span.includes('md:col-span-2') ? 94 : 46}vw, ${span.includes('xl:col-span-4') ? 800 : 400}px`
+	`(max-width: 767px) 94vw, (max-width: 1279px) ${span.includes('md:col-span-2') ? 94 : 46}vw, ${span.includes('xl:col-span-4') ? 1200 : 400}px`
 
 function Shot({ src, alt, sizes, onScreen }: { src: string; alt: string; sizes: string; onScreen?: boolean }) {
 	const { srcSet } = getImageProps({ src: src.replace('.webp', '-top.webp'), alt: '', width: 1600, height: 1800, sizes }).props
 	return (
 		<picture>
-			{/* Снимок страницы едет вниз под курсором. На телефоне и планшете курсора нет, виден только верх, его и загружаем */}
-			<source media='(hover: none)' srcSet={srcSet} sizes={sizes} />
+			{/* Снимок страницы едет вниз под курсором. На телефоне и планшете курсора нет, виден только верх, его и загружаем.
+			    От 1280px плитки выше этого обрезка, там нужен весь снимок и без курсора (большой iPad на боку) */}
+			<source media='(hover: none) and (max-width: 1279px)' srcSet={srcSet} sizes={sizes} />
 			<Image className={shot} src={src} fill sizes={sizes} alt={alt} loading={onScreen ? 'eager' : 'lazy'} fetchPriority={onScreen ? 'high' : 'auto'} />
 		</picture>
 	)

@@ -5,13 +5,21 @@ import { useCallback, useEffect, useState, useRef } from 'react'
 
 export type TransitionType = 'fade' | 'scale' | 'slide' | 'circle' | 'none'
 
+// Браузер может запрещать сайту хранить данные, тогда обращение к localStorage бросает ошибку и страница не открылась бы
+const readSaved = () => {
+  try {
+    return localStorage.getItem('theme-transition-type') as TransitionType | null
+  } catch {
+    return null
+  }
+}
+
 export default function useThemeWithTransition() {
   const { theme, setTheme: originalSetTheme, ...rest } = useTheme()
   const [transitionType, setTransitionType] = useState<TransitionType>(() => {
     // Initialize with saved value if available
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('theme-transition-type') as TransitionType
-      return saved || 'circle'
+      return readSaved() || 'circle'
     }
     return 'circle'
   })
@@ -25,7 +33,7 @@ export default function useThemeWithTransition() {
   useEffect(() => {
     // Re-read from localStorage in case it was updated by another instance
     const handleStorageChange = () => {
-      const saved = localStorage.getItem('theme-transition-type') as TransitionType
+      const saved = readSaved()
       if (saved && saved !== transitionType) {
         setTransitionType(saved)
         transitionTypeRef.current = saved
@@ -60,7 +68,11 @@ export default function useThemeWithTransition() {
   const updateTransitionType = useCallback((type: TransitionType) => {
     setTransitionType(type)
     transitionTypeRef.current = type
-    localStorage.setItem('theme-transition-type', type)
+    try {
+      localStorage.setItem('theme-transition-type', type)
+    } catch {
+      // выбор останется до закрытия страницы
+    }
     
     // Dispatch custom event to notify other instances
     window.dispatchEvent(new CustomEvent('theme-transition-type-change', { 
