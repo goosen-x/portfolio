@@ -52,6 +52,12 @@ answers() { # имя: главная на двух языках и проект�
   return 1
 }
 
+# Прошлая выкладка оборвалась на переключении: возвращаем сайт на старую версию и начинаем сначала
+if ! docker inspect "$name" >/dev/null 2>&1 && docker inspect "$previous" >/dev/null 2>&1; then
+  docker rename "$previous" "$name"
+  docker start "$name" >/dev/null
+fi
+
 docker rm -f "$candidate" >/dev/null 2>&1 || true
 if ! { start "$candidate" && answers "$candidate"; }; then
   echo "Новая версия не прошла проверку. Сайт работает на старой" >&2
