@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ArrowUpRight, Globe, Github } from 'lucide-react'
@@ -11,6 +13,7 @@ import { caseStudies } from '@/lib/projects/case-studies'
 import { isMovedCase, projectHref } from '@/lib/projects/moved-cases.mjs'
 import { ProjectLogo } from '@/components/projects/ProjectLogo'
 import { ProjectsData } from '@/components/homepage/SectionProjects/constants'
+import { bentoTiles } from '@/components/homepage/SectionProjects/bento-layout'
 import { buildAlternates } from '@/lib/seo/alternates'
 import { SITE_URL } from '@/lib/constants/site'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -18,6 +21,10 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
 export function generateStaticParams() {
+	// Плитке на телефоне нужен верх снимка, мессенджерам картинка 1200×630. Забытый файл должен остановить сборку, иначе дыра будет на сайте
+	for (const [index, { name, image }] of ProjectsData.entries())
+		for (const file of [image, `/og/${name}.jpg`, ...(bentoTiles[index]?.mode === 'icon' ? [] : [image.replace('.webp', '-top.webp')])])
+			if (!existsSync(join(process.cwd(), 'public', file))) throw new Error(`Проекту ${name} не хватает файла public${file}`)
 	return ['en', 'ru'].flatMap(locale => ProjectsData.map(project => ({ locale, slug: project.name })))
 }
 

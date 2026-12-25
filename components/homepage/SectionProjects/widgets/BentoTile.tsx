@@ -28,10 +28,10 @@ const tileSizes = (span: string) =>
 	`(max-width: 767px) 94vw, (max-width: 1279px) ${span.includes('md:col-span-2') ? 94 : 46}vw, ${span.includes('xl:col-span-4') ? 800 : 400}px`
 
 function Shot({ src, alt, sizes, onScreen }: { src: string; alt: string; sizes: string; onScreen?: boolean }) {
-	const { srcSet } = getImageProps({ src: src.replace('.webp', '-top.webp'), alt: '', width: 1100, height: 2200, sizes }).props
+	const { srcSet } = getImageProps({ src: src.replace('.webp', '-top.webp'), alt: '', width: 1600, height: 1800, sizes }).props
 	return (
 		<picture>
-			{/* Снимок страницы едет вниз под курсором. На телефоне курсора нет, виден только верх, его и загружаем */}
+			{/* Снимок страницы едет вниз под курсором. На телефоне и планшете курсора нет, виден только верх, его и загружаем */}
 			<source media='(hover: none)' srcSet={srcSet} sizes={sizes} />
 			<Image className={shot} src={src} fill sizes={sizes} alt={alt} loading={onScreen ? 'eager' : 'lazy'} fetchPriority={onScreen ? 'high' : 'auto'} />
 		</picture>
