@@ -19,7 +19,7 @@ const ThemeToggle = ({ className }: ComponentPropsWithoutRef<'button'>) => {
 	// Avoid hydration mismatch by not rendering until mounted
 	if (!mounted) {
 		return (
-			<button className={cn('p-2 rounded-lg bg-muted/50 animate-pulse', className)}>
+			<button className={cn('p-2 rounded-lg bg-muted/50 animate-pulse', className)} aria-label="Toggle theme">
 				<div className="w-4 h-4" />
 			</button>
 		)

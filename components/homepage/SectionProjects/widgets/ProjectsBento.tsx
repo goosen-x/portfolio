@@ -4,7 +4,15 @@ import { BentoTile } from './BentoTile'
 import { bentoGridClass, bentoTiles } from '../bento-layout'
 import { ProjectsData } from '../constants'
 
-export async function ProjectsBento({ locale, className, firstOnScreen = false }: { locale: string; className?: string; firstOnScreen?: boolean }) {
+type Props = {
+	locale: string
+	className?: string
+	firstOnScreen?: boolean
+	/** Уровень названий: на главной плитки стоят под h2, на странице проектов сразу под h1 */
+	heading?: 'h2' | 'h3'
+}
+
+export async function ProjectsBento({ locale, className, firstOnScreen = false, heading = 'h3' }: Props) {
 	const t = await getTranslations({ locale, namespace: 'SectionProjects' })
 
 	return (
@@ -18,7 +26,8 @@ export async function ProjectsBento({ locale, className, firstOnScreen = false }
 					kind: t(`projects.${project.name}.kind`),
 					moreLabel: t('moreButton'),
 					config: bentoTiles[index],
-					onScreen: firstOnScreen && index === 0
+					onScreen: firstOnScreen && index === 0,
+					heading
 				}
 				return <BentoTile key={project.name} {...props} />
 			})}

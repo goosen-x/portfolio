@@ -18,6 +18,7 @@ type Props = {
 	kind?: string
 	/** Плитка видна сразу после открытия страницы: её снимок грузится первым */
 	onScreen?: boolean
+	heading?: 'h2' | 'h3'
 }
 
 const shot = 'object-cover object-top transition-all duration-[3000ms] ease-in-out group-hover:object-bottom'
@@ -40,7 +41,7 @@ function Shot({ src, alt, sizes, onScreen }: { src: string; alt: string; sizes: 
 	)
 }
 
-export function BentoTile({ project, locale, name, description, moreLabel, config, kind = '', onScreen }: Props) {
+export function BentoTile({ project, locale, name, description, moreLabel, config, kind = '', onScreen, heading: Heading = 'h3' }: Props) {
 	const href = projectHref(project.name, locale)
 
 	if (config.mode === 'icon') {
@@ -55,7 +56,7 @@ export function BentoTile({ project, locale, name, description, moreLabel, confi
 				<div className='flex items-center gap-3'>
 					<ProjectLogo src={project.logo} alt={`${name} logo`} />
 					<div className='min-w-0'>
-						<h3 className='font-bold leading-tight'>{name}</h3>
+						<Heading className='font-bold leading-tight'>{name}</Heading>
 						<p className='text-xs text-foreground/60'>{kind}</p>
 					</div>
 				</div>
@@ -75,7 +76,7 @@ export function BentoTile({ project, locale, name, description, moreLabel, confi
 				<div className={cn('flex flex-col gap-1.5', dense ? 'px-3 py-2.5' : 'p-4')}>
 					<div className='grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 @min-[22rem]:grid-cols-[auto_minmax(0,1fr)_auto]'>
 						<ProjectLogo src={project.logo} alt={`${name} logo`} className={dense ? 'size-8 rounded-md' : undefined} />
-						<h3 className={cn('min-w-0 break-words font-bold', dense ? 'text-base' : 'text-lg sm:text-xl')}>{name}</h3>
+						<Heading className={cn('min-w-0 break-words font-bold', dense ? 'text-base' : 'text-lg sm:text-xl')}>{name}</Heading>
 						<span className='col-span-2 inline-flex items-center justify-self-end gap-1 text-sm text-primary @min-[22rem]:col-span-1'>{moreLabel}<ArrowUpRight aria-hidden='true' className='size-4 shrink-0' /></span>
 					</div>
 					<p className={cn('line-clamp-1 text-sm text-foreground/70', dense && 'xl:hidden')}>{description}</p>
@@ -90,7 +91,7 @@ export function BentoTile({ project, locale, name, description, moreLabel, confi
 			<div className='relative m-3 mt-auto flex flex-col gap-2 rounded-md border border-border/60 bg-background/90 p-4 shadow-lg backdrop-blur-md'>
 				<div className='flex items-center gap-3'>
 					<ProjectLogo src={project.logo} alt={`${name} logo`} />
-					<h3 className='text-lg font-bold text-foreground sm:text-xl'>{name}</h3>
+					<Heading className='text-lg font-bold text-foreground sm:text-xl'>{name}</Heading>
 					<ArrowUpRight className='ml-auto size-5 shrink-0 text-foreground opacity-50 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100' />
 				</div>
 				<p className='line-clamp-2 text-sm text-foreground/70'>{description}</p>

@@ -76,6 +76,7 @@ export const Globus = ({ className }: { className?: string }) => {
 	return (
 		<canvas
 			ref={canvasRef}
+			aria-hidden='true'
 			style={{ width: 600, height: 600, maxWidth: '100%', aspectRatio: 1 }}
 			className={className}
 		/>

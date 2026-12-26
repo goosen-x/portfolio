@@ -57,7 +57,7 @@ export const HeaderBlock = () => {
 				</span>
 			</h1>
 			<Link
-				className='group-hover/block:translate-x-2 transition w-fit flex items-center gap-2 text-accent/50 hover:underline duration-500'
+				className='group-hover/block:translate-x-2 transition w-fit flex items-center gap-2 text-violet-600 dark:text-violet-400 hover:underline duration-500'
 				href='#contact'
 			>
 				{t('contact')}{' '}
