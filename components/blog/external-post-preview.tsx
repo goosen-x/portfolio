@@ -22,7 +22,7 @@ export function ExternalPostPreview({ post, locale }: Props) {
 					</div>
 				</Link>
 			</div>
-			<div className='mb-4 text-sm text-gray-500'>
+			<div className='mb-4 text-sm text-muted-foreground'>
 				{formatDate(post.pubDate, locale)}
 			</div>
 			<Link href={post.link} target='_blank' rel='noopener noreferrer' className='hover:underline'>

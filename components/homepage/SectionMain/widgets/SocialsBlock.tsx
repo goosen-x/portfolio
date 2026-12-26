@@ -19,6 +19,7 @@ export const SocialsBlock = () => {
 						className='grid h-full place-content-center text-3xl group-hover/block:text-5xl transition-all duration-200'
 						href={social.href}
 						target='_blank'
+						aria-label={social.name}
 					>
 						{social.icon}
 					</Link>

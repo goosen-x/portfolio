@@ -40,8 +40,8 @@ export const LanguageSelect = ({ className, locale }: Props) => {
 	return (
 		<div className={cn('shrink-0', className)}>
 			<Select value={locale} onValueChange={handleLanguageChange}>
-				<SelectTrigger className='h-8'>
-					<SelectValue aria-label={locale}>
+				<SelectTrigger className='h-8' aria-label={locale === 'ru' ? 'Язык сайта' : 'Site language'}>
+					<SelectValue>
 						{LOCALES.find(LOCALE => LOCALE.value === locale)?.flag}
 					</SelectValue>
 				</SelectTrigger>

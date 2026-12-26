@@ -25,6 +25,7 @@ export const Footer = async () => {
 								href={social.href} 
 								key={idx}
 								className='group relative'
+								aria-label={social.name}
 							>
 								<div className='absolute inset-0 rounded-lg bg-accent/20 scale-0 group-hover:scale-100 transition-transform duration-300' />
 								<div className='relative p-2 text-muted-foreground group-hover:text-accent transition-colors duration-300'>
@@ -39,7 +40,7 @@ export const Footer = async () => {
 			</div>
 
 			<div className='mt-16 border-t border-gray-100 pt-8'>
-				<p className='text-center text-xs/relaxed text-gray-500'>
+				<p className='text-center text-xs/relaxed text-muted-foreground'>
 					{t('copyright')}
 					<br />
 					<Link

@@ -27,7 +27,7 @@ export default async function ProjectsPage({ params }: Props) {
 			<p className='text-lg text-muted-foreground'>{t('description')}</p>
 		</header>
 		<section aria-label={t('title')}>
-			<ProjectsBento locale={locale} firstOnScreen />
+			<ProjectsBento locale={locale} firstOnScreen heading='h2' />
 		</section>
 	</main>
 }

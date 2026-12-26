@@ -108,6 +108,8 @@ export const ScrollSpy = ({ className }: ScrollSpyProps) => {
 								<li key={section.id}>
 									<button
 										onClick={() => handleClick(section.id)}
+										aria-label={section.label}
+										aria-current={activeSection === section.id ? 'true' : undefined}
 										className={cn(
 											'flex items-center text-sm transition-all duration-300 w-full',
 											'hover:bg-accent/10 rounded-lg group',
@@ -121,7 +123,7 @@ export const ScrollSpy = ({ className }: ScrollSpyProps) => {
 												isExpanded ? 'w-4 h-4' : 'w-5 h-5',
 												activeSection === section.id
 													? 'text-accent'
-													: 'text-muted-foreground/50 group-hover:text-muted-foreground'
+													: 'text-muted-foreground/80 group-hover:text-muted-foreground'
 											)}
 										/>
 										<AnimatePresence mode="wait">
